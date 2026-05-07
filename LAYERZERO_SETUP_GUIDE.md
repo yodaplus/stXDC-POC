@@ -7,14 +7,18 @@ This document explains how we configured LayerZero for cross-chain token transfe
 ## 1. Initial Configuration
 
 ### 1.1 LayerZero Config File
+
 The main configuration file is `layerzero.config.ts`. It defines:
+
 - **OFT Contracts** on each chain
 - **Network Pathways** (which chains can talk to each other)
 - **DVN Configuration** (validators)
 - **Block Confirmations** (security level)
 
 ### 1.2 Hardhat Config
+
 The `hardhat.config.ts` file defines:
+
 - **Network endpoints** (RPC URLs)
 - **Network IDs** (EndpointIds from LayerZero)
 - **Deployer accounts** (private keys)
@@ -48,12 +52,12 @@ networks: {
 ```typescript
 const baseSepContract: OmniPointHardhat = {
   eid: EndpointId.BASESEP_V2_TESTNET,
-  contractName: 'MyOFTAdapter'
+  contractName: "MyOFTAdapter",
 };
 
 const ethSepoliaContract: OmniPointHardhat = {
   eid: EndpointId.SEPOLIA_V2_TESTNET,
-  contractName: 'MyOFT'
+  contractName: "MyOFT",
 };
 ```
 
@@ -64,10 +68,10 @@ const pathways: TwoWayConfig[] = [
   [
     baseSepContract,
     ethSepoliaContract,
-    [['LayerZero Labs'], []],  // DVN validators
-    [1, 1],                     // [A→B confirmations, B→A confirmations]
-    [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS]
-  ]
+    [["LayerZero Labs"], []], // DVN validators
+    [1, 1], // [A→B confirmations, B→A confirmations]
+    [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+  ],
 ];
 ```
 
@@ -111,7 +115,7 @@ hoodi: {
 ```typescript
 const hoodiContract: OmniPointHardhat = {
   eid: EndpointId.HOODI_V2_TESTNET,
-  contractName: 'MyOFT'
+  contractName: "MyOFT",
 };
 ```
 
@@ -143,14 +147,14 @@ Visit: [LayerZero Docs - Deployed Contracts](https://docs.layerzero.network/v2/d
 
 Find your network in the table and get its EndpointId. Common testnet chains:
 
-| Chain | EndpointId | RPC |
-|-------|-----------|-----|
-| Arbitrum Sepolia | 40231 | https://sepolia-rpc.arbitrum.io/rpc |
-| Optimism Sepolia | 40232 | https://sepolia.optimism.io |
-| Polygon Amoy | 40243 | https://rpc-amoy.polygon.technology |
-| Base Sepolia | 40245 | https://sepolia.base.org |
-| Eth Sepolia | 40161 | https://sepolia.infura.io/v3/... |
-| Hoodi | 40449 | https://0xrpc.io/hoodi |
+| Chain            | EndpointId | RPC                                 |
+| ---------------- | ---------- | ----------------------------------- |
+| Arbitrum Sepolia | 40231      | https://sepolia-rpc.arbitrum.io/rpc |
+| Optimism Sepolia | 40232      | https://sepolia.optimism.io         |
+| Polygon Amoy     | 40243      | https://rpc-amoy.polygon.technology |
+| Base Sepolia     | 40245      | https://sepolia.base.org            |
+| Eth Sepolia      | 40161      | https://sepolia.infura.io/v3/...    |
+| Hoodi            | 40449      | https://0xrpc.io/hoodi              |
 
 ### Example: Adding Arbitrum Sepolia
 
@@ -165,7 +169,7 @@ const config: HardhatUserConfig = {
         base_sepolia: { ... },  // existing
         eth_sepolia: { ... },   // existing
         hoodi: { ... },         // existing
-        
+
         // NEW NETWORK:
         arbitrum_sepolia: {
             eid: EndpointId.ARB_SEPOLIA_V2_TESTNET,
@@ -181,6 +185,7 @@ const config: HardhatUserConfig = {
 ```
 
 **Notes:**
+
 - `eid`: EndpointId from LayerZero (use exact constant from imports)
 - `url`: RPC endpoint for the network
 - `accounts`: Uses accounts from MNEMONIC or PRIVATE_KEY
@@ -193,9 +198,9 @@ Open `layerzero.config.ts` and add a contract definition:
 ```typescript
 // New contract definition
 const arbitrumSepContract: OmniPointHardhat = {
-    eid: EndpointId.ARB_SEPOLIA_V2_TESTNET,
-    contractName: 'MyOFT',  // or 'MyOFTAdapter' if wrapping existing token
-}
+  eid: EndpointId.ARB_SEPOLIA_V2_TESTNET,
+  contractName: "MyOFT", // or 'MyOFTAdapter' if wrapping existing token
+};
 ```
 
 #### Step 3: Add Pathways (Connections to Other Chains)
@@ -204,36 +209,37 @@ In `layerzero.config.ts`, update the `pathways` array to connect your new networ
 
 ```typescript
 const pathways: TwoWayConfig[] = [
-    // Existing pathway (don't remove)
-    [
-        baseSepContract,
-        ethSepoliaContract,
-        [['LayerZero Labs'], []],
-        [1, 1],
-        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
-    ],
-    
-    // NEW: Connect Arbitrum to Base
-    [
-        baseSepContract,           // Chain A
-        arbitrumSepContract,       // Chain B (new)
-        [['LayerZero Labs'], []],  // DVNs
-        [1, 1],                    // confirmations
-        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS]
-    ],
-    
-    // NEW: Connect Arbitrum to Eth Sepolia
-    [
-        ethSepoliaContract,         // Chain A
-        arbitrumSepContract,        // Chain B (new)
-        [['LayerZero Labs'], []],   // DVNs
-        [1, 1],                     // confirmations
-        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS]
-    ],
-]
+  // Existing pathway (don't remove)
+  [
+    baseSepContract,
+    ethSepoliaContract,
+    [["LayerZero Labs"], []],
+    [1, 1],
+    [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+  ],
+
+  // NEW: Connect Arbitrum to Base
+  [
+    baseSepContract, // Chain A
+    arbitrumSepContract, // Chain B (new)
+    [["LayerZero Labs"], []], // DVNs
+    [1, 1], // confirmations
+    [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+  ],
+
+  // NEW: Connect Arbitrum to Eth Sepolia
+  [
+    ethSepoliaContract, // Chain A
+    arbitrumSepContract, // Chain B (new)
+    [["LayerZero Labs"], []], // DVNs
+    [1, 1], // confirmations
+    [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+  ],
+];
 ```
 
 **Important:**
+
 - Add **one pathway for EACH connection** you want
 - Pathways are **bidirectional** (A↔B enables transfers both ways)
 - Order: `[contractA, contractB, DVNs, confirmations, options]`
@@ -244,16 +250,16 @@ Make sure the contract export includes your new network:
 
 ```typescript
 export default async function () {
-    const connections = await generateConnectionsConfig(pathways)
-    return {
-        contracts: [
-            { contract: baseSepContract },
-            { contract: ethSepoliaContract },
-            { contract: hoodi },
-            { contract: arbitrumSepContract }  // ADD YOUR NEW NETWORK HERE
-        ],
-        connections,
-    }
+  const connections = await generateConnectionsConfig(pathways);
+  return {
+    contracts: [
+      { contract: baseSepContract },
+      { contract: ethSepoliaContract },
+      { contract: hoodi },
+      { contract: arbitrumSepContract }, // ADD YOUR NEW NETWORK HERE
+    ],
+    connections,
+  };
 }
 ```
 
@@ -268,6 +274,7 @@ npx hardhat lz:deploy --network arbitrum_sepolia
 ```
 
 **Expected output:**
+
 ```
 🚀 LayerZero OFT Deployment Started
 
@@ -300,6 +307,7 @@ cat deployments/arbitrum_sepolia/MyOFT.json | grep "address"
 ### Understanding OFT vs OFTAdapter
 
 #### MyOFT (Native OFT)
+
 Creates a **new token** that is LayerZero-aware. Used for new token projects.
 
 ```typescript
@@ -312,6 +320,7 @@ arbitrum_sepolia: {
 ```
 
 #### MyOFTAdapter (Wrapper for Existing Token)
+
 Wraps an **existing ERC20 token** to make it cross-chain. Used when you already have a token on one chain.
 
 ```typescript
@@ -351,18 +360,23 @@ npx hardhat lz:oft:peers --src-eid 40231
 ### Common Errors When Adding Networks
 
 **Error: "EndpointId.NETWORK_V2_TESTNET is undefined"**
+
 - Make sure you imported EndpointId from `@layerzerolabs/lz-definitions`
+
 ```typescript
-import { EndpointId } from '@layerzerolabs/lz-definitions'
+import { EndpointId } from "@layerzerolabs/lz-definitions";
 ```
 
 **Error: "Network arbitrum_sepolia not found"**
+
 - Make sure network name in `lz:deploy --network arbitrum_sepolia` matches hardhat.config.ts key
 
 **Error: "NoPeer" when sending tokens**
+
 - Run `npx hardhat lz:deploy` again to set up peer connections
 
 **Error: "Contract address undefined"**
+
 - Make sure contract name in layerzero.config.ts matches `contracts/` filename
 
 ### File Checklist
@@ -380,11 +394,11 @@ After adding a new network, verify these files were updated:
 
 ## 4. Network Details
 
-| Chain | EID | Contract | Type |
-|-------|-----|----------|------|
+| Chain        | EID   | Contract     | Type        |
+| ------------ | ----- | ------------ | ----------- |
 | Base Sepolia | 40245 | MyOFTAdapter | OFT Adapter |
-| Eth Sepolia | 40161 | MyOFT | Native OFT |
-| Hoodi | 40449 | MyOFT | Native OFT |
+| Eth Sepolia  | 40161 | MyOFT        | Native OFT  |
+| Hoodi        | 40449 | MyOFT        | Native OFT  |
 
 ---
 
@@ -411,6 +425,7 @@ npx hardhat lz:oft:send \
 ```
 
 ### What Happens:
+
 1. **Quote Fee** - Calculate the LayerZero messaging fee
 2. **Approve Tokens** - If needed (OFT Adapter only)
 3. **Send Transaction** - Send tokens to LayerZero endpoint
@@ -468,18 +483,22 @@ npx hardhat lz:oft:send --src-eid 40161 --dst-eid 40449 --amount 50 --to 0x...
 ## 8. Common Issues & Solutions
 
 ### Issue 1: "OFT: undefined"
+
 - **Cause**: No tokens on source chain
 - **Solution**: Send tokens to the source OFT contract first
 
 ### Issue 2: "execution reverted"
+
 - **Cause**: ERC20InsufficientBalance - sender has 0 tokens
 - **Solution**: Fund your wallet with tokens on the source chain
 
 ### Issue 3: Address Changed After Deploy
+
 - **Cause**: `skipIfAlreadyDeployed: false` in deploy scripts
 - **Solution**: Change to `true` to keep same address on redeploy
 
 ### Issue 4: "NoPeer" Error
+
 - **Cause**: Source and destination contracts not linked
 - **Solution**: Run `npx hardhat deploy` to set up all peers
 
@@ -488,18 +507,21 @@ npx hardhat lz:oft:send --src-eid 40161 --dst-eid 40449 --amount 50 --to 0x...
 ## 9. Security Levels (POC vs Production)
 
 ### Current POC Configuration
+
 ```typescript
-[1, 1],           // 1 block confirmation
-[['LayerZero Labs'], []]  // 1 DVN only
+([1, 1], // 1 block confirmation
+  [["LayerZero Labs"], []]); // 1 DVN only
 ```
 
 ### Recommended Production Configuration
+
 ```typescript
-[2, 2],           // 2 block confirmations
-[['LayerZero Labs', 'chainlink'], ['google-cloud'], 1]  // Multiple DVNs
+([2, 2], // 2 block confirmations
+  [["LayerZero Labs", "chainlink"], ["google-cloud"], 1]); // Multiple DVNs
 ```
 
 To upgrade to production:
+
 1. Update `layerzero.config.ts` with production DVN settings
 2. Run `npx hardhat deploy` to apply new configuration
 
@@ -538,11 +560,13 @@ Monitor on LayerZero Scan
 ## Testing Transfers
 
 Current state:
+
 - ✅ Base Sepolia ↔ Eth Sepolia (configured)
 - ✅ Base Sepolia ↔ Hoodi (configured)
 - ✅ Eth Sepolia ↔ Hoodi (configured)
 
 To test:
+
 ```bash
 # Make sure sender has tokens first
 npx hardhat lz:oft:send --src-eid 40161 --dst-eid 40449 --amount 1 --to 0x<ADDRESS>

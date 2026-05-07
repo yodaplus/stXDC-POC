@@ -3,7 +3,7 @@ import { HardhatRuntimeEnvironment } from 'hardhat/types'
 
 /**
  * lz:deploy - Deploy LayerZero OFT contracts to all configured networks
- * 
+ *
  * Usage:
  *   npx hardhat lz:deploy                    # Deploy to all networks
  *   npx hardhat lz:deploy --network eth_sepolia  # Deploy to specific network
@@ -40,5 +40,7 @@ task('lz:deploy', 'Deploy LayerZero OFT contracts')
         console.log('1. Verify deployments in deployments/ folder')
         console.log('2. Check deployment artifacts: cat deployments/<network>/<Contract>.json')
         console.log('3. Run LayerZero configuration: npx hardhat lz:oft:peers --src-eid <EID>')
-        console.log('4. Send tokens: npx hardhat lz:oft:send --src-eid <SRC> --dst-eid <DST> --amount 50 --to <ADDRESS>')
+        console.log(
+            '4. Send tokens: npx hardhat lz:oft:send --src-eid <SRC> --dst-eid <DST> --amount 50 --to <ADDRESS>'
+        )
     })
