@@ -55,17 +55,27 @@ const config: HardhatUserConfig = {
         ],
     },
     networks: {
-        "polygon": {
-            eid: EndpointId.POLYGON_V2_MAINNET,
-            url: "https://polygon-mainnet.infura.io/v3/a5280669fbac4ec694d06be59e6f5627",
+        base_sepolia: {
+            eid: EndpointId.BASESEP_V2_TESTNET,
+            url: 'https://sepolia.base.org',
             accounts,
             oftAdapter: {
-                tokenAddress: '0xE6B7f58e1D5feF863a7ea955b157985744F00aEF', // Set the token address for the OFT adapter
+                tokenAddress: '0xF42cA0145eD6E5e9324ed0Af8E476C748FfFcef8', // Set the token address for the OFT adapter
             },
         },
-        "xdc-mainnet": {
-            eid: EndpointId.XDC_V2_MAINNET,
-            url: "https://rpc.primenumbers.xyz/",
+        // polygon_amoy: {
+        //     eid: EndpointId.POLYGON_V2_TESTNET,
+        //     url: 'https://rpc-amoy.polygon.technology',
+        //     accounts,
+        // },
+        eth_sepolia: {
+            eid: EndpointId.SEPOLIA_V2_TESTNET,
+            url: 'https://sepolia.infura.io/v3/a5280669fbac4ec694d06be59e6f5627',
+            accounts,
+        },
+        hoodi: {
+            eid: EndpointId.HOODI_V2_TESTNET,
+            url: 'https://0xrpc.io/hoodi',
             accounts,
         },
         hardhat: {

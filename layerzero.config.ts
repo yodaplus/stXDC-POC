@@ -20,13 +20,18 @@ import type { OmniPointHardhat } from '@layerzerolabs/toolbox-hardhat'
  *         },
  *     },
  */
-const polygonContract: OmniPointHardhat = {
-    eid: EndpointId.POLYGON_V2_MAINNET,
+const baseSepContract: OmniPointHardhat = {
+    eid: EndpointId.BASESEP_V2_TESTNET,
     contractName: 'MyOFTAdapter',
 }
 
-const xdcContract: OmniPointHardhat = {
-    eid: EndpointId.XDC_V2_MAINNET,
+const ethSepoliaConrtract: OmniPointHardhat = {
+    eid: EndpointId.SEPOLIA_V2_TESTNET,
+    contractName: 'MyOFT',
+}
+
+const hoodiContract: OmniPointHardhat = {
+    eid: EndpointId.HOODI_V2_TESTNET,
     contractName: 'MyOFT',
 }
 
@@ -49,8 +54,22 @@ const EVM_ENFORCED_OPTIONS: OAppEnforcedOption[] = [
 // i.e. if you declare A,B there's no need to declare B,A
 const pathways: TwoWayConfig[] = [
     [
-        polygonContract, // Chain A contract
-        xdcContract, // Chain B contract
+        baseSepContract, // Chain A contract
+        ethSepoliaConrtract, // Chain B contract
+        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [1, 1], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
+        baseSepContract, // Chain A contract
+        hoodiContract, // Chain B contract
+        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [1, 1], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
+        ethSepoliaConrtract, // Chain A contract
+        hoodiContract, // Chain B contract
         [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [1, 1], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -61,7 +80,7 @@ export default async function () {
     // Generate the connections config based on the pathways
     const connections = await generateConnectionsConfig(pathways)
     return {
-        contracts: [{ contract: polygonContract }, { contract: xdcContract }],
+        contracts: [{ contract: baseSepContract }, { contract: ethSepoliaConrtract }, { contract: hoodiContract }],
         connections,
     }
 }
