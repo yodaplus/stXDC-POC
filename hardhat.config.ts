@@ -15,7 +15,7 @@ import { EndpointId } from '@layerzerolabs/lz-definitions'
 
 import './type-extensions'
 import './tasks/sendOFT'
-import './tasks/deploy'
+// import './tasks/deploy'
 
 // Set your preferred authentication method
 //
@@ -61,7 +61,7 @@ const config: HardhatUserConfig = {
             url: 'https://sepolia.base.org',
             accounts,
             oftAdapter: {
-                tokenAddress: '0xF42cA0145eD6E5e9324ed0Af8E476C748FfFcef8', // Set the token address for the OFT adapter
+                tokenAddress: '0x74C08817671166c79b75d7e3696a9e4fF595f744', // Set the token address for the OFT adapter
             },
         },
         // polygon_amoy: {
